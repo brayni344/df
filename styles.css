@@ -44,9 +44,12 @@ a { color: inherit; }
 .hero-caption { margin: 2px 0 3px; font: 500 11px var(--serif); letter-spacing: .25em; }
 .envelope-scene { position: relative; width: min(430px, 82vw); height: 310px; margin: 5px auto 18px; perspective: 1000px; filter: drop-shadow(0 22px 27px rgba(73, 58, 77, .12)); }
 .envelope-back { position: absolute; inset: 54px 16px 8px; border: 1px solid rgba(105, 88, 115, .12); border-radius: 9px; background: linear-gradient(140deg, #a092aa, #857590 65%, #776780); }
-.envelope-pocket { position: absolute; z-index: 3; inset: 114px 16px 8px; border-radius: 0 0 9px 9px; background: linear-gradient(150deg, #a092aa, #796a82); clip-path: polygon(0 0,50% 61%,100% 0,100% 100%,0 100%); }
+.envelope-pocket { position: absolute; z-index: 3; inset: 114px 16px 8px; overflow: hidden; border-radius: 0 0 9px 9px; background: linear-gradient(150deg, #a092aa, #796a82); clip-path: polygon(0 0,50% 61%,100% 0,100% 100%,0 100%); }
+.envelope-pocket::before, .envelope-pocket::after { position: absolute; inset: 0; content: ""; background: linear-gradient(145deg, #a092aa, #796a82); }
+.envelope-pocket::before { clip-path: polygon(0 0,50% 61%,0 100%); }
+.envelope-pocket::after { clip-path: polygon(100% 0,50% 61%,100% 100%); }
 .envelope-flap { position: absolute; z-index: 4; top: 54px; left: 16px; right: 16px; height: 190px; transform-origin: top center; border-radius: 8px 8px 0 0; background: linear-gradient(150deg, #b0a4b7, #91839a); clip-path: polygon(0 0,100% 0,50% 80%); transition: transform .9s cubic-bezier(.2,.7,.2,1), z-index .1s .45s; }
-.invite-letter { position: absolute; z-index: 2; top: 38px; left: 48px; right: 48px; height: 220px; padding: 22px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 9px; border: 1px solid #d5c7b1; outline: 1px solid rgba(198,165,109,.6); outline-offset: -7px; color: var(--lilac-dark); background: #fbf8f2; transition: transform 1s cubic-bezier(.15,.75,.2,1); }
+.invite-letter { position: absolute; z-index: 2; top: 72px; left: 48px; right: 48px; height: 220px; padding: 22px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 9px; border: 1px solid #d5c7b1; outline: 1px solid rgba(198,165,109,.6); outline-offset: -7px; color: var(--lilac-dark); background: #fbf8f2; transition: transform 1s cubic-bezier(.15,.75,.2,1); }
 .letter-rule { width: 32px; border-top: 1px solid var(--gold); }
 .letter-kicker { font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
 .letter-title { font: 500 clamp(20px, 5vw, 29px)/.95 var(--serif); }
@@ -57,7 +60,7 @@ a { color: inherit; }
 .flower-left { left: 0; bottom: 12px; animation: flower-drift 5s ease-in-out infinite; }
 .flower-right { right: 0; top: 67px; width: 54px; height: 54px; animation: flower-drift 6s ease-in-out -2s infinite; }
 .envelope-scene.is-open .envelope-flap { z-index: 1; transform: rotateX(180deg); }
-.envelope-scene.is-open .invite-letter { transform: translateY(-92px); }
+.envelope-scene.is-open .invite-letter { transform: translateY(-142px); }
 .envelope-scene.is-open .wax-seal { opacity: 0; transform: translate(-50%, 15px) scale(.7); }
 .open-invite { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 24px; color: white; background: var(--lilac-dark); border: 1px solid var(--lilac-dark); border-radius: 999px; box-shadow: 0 8px 18px #65516d2b; cursor: pointer; font-size: 12px; font-weight: 600; transition: transform .2s, background .2s, box-shadow .2s; }
 .open-invite:hover { transform: translateY(-2px); background: #594862; box-shadow: 0 12px 24px #65516d36; }
@@ -171,7 +174,7 @@ a { color: inherit; }
   .envelope-back { inset: 56px 8px 10px; }
   .envelope-pocket { inset: 114px 8px 10px; }
   .envelope-flap { top: 56px; left: 8px; right: 8px; }
-  .invite-letter { left: 39px; right: 39px; height: 211px; }
+  .invite-letter { top: 72px; left: 39px; right: 39px; height: 211px; }
   .flower-left { left: -2px; bottom: 15px; width: 66px; }
   .flower-right { right: -3px; top: 68px; width: 48px; }
   .section { width: 100%; padding: 82px 23px; }

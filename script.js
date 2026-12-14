@@ -7,13 +7,19 @@
     envelope?.classList.toggle('is-open', opened);
     openButton?.setAttribute('aria-expanded', String(opened));
     if (openButton) openButton.innerHTML = opened
-      ? '<span class="button-icon" aria-hidden="true">✓</span> Шақыру ашылды'
+      ? '<span class="button-icon" aria-hidden="true">↓</span> Шақыруды көру'
       : '<span class="button-icon" aria-hidden="true">✦</span> Шақыруды ашу';
+    if (opened) startMusic();
     if (shouldScroll && opened) window.setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
   };
 
   openButton?.addEventListener('click', () => {
-    setEnvelopeOpen(!envelope.classList.contains('is-open'), true);
+    if (envelope.classList.contains('is-open')) {
+      startMusic();
+      letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setEnvelopeOpen(true, true);
+    }
   });
   window.setTimeout(() => setEnvelopeOpen(true), 850);
 
@@ -35,9 +41,9 @@
       return false;
     }
   };
-  startMusic().then(playing => {
-    if (!playing && musicLabel) musicLabel.textContent = 'Музыканы бастау үшін түртіңіз';
-  });
+  window.setTimeout(() => {
+    if (music?.paused && musicLabel) musicLabel.textContent = 'Ашу кезінде музыка қосылады';
+  }, 1200);
   const startOnFirstGesture = event => {
     if (event.target.closest?.('#musicToggle') || musicStarted) return;
     startMusic();
@@ -147,7 +153,7 @@
     const attendance = form.elements.attendance.value;
     const count = attendance === 'Өкінішке орай, келе алмаймын' ? '0' : form.elements.guests.value;
     const message = `Сәлеметсіз бе! Қарлығаш анамыздың 70 жас мерейтойына қатысты жауап: ${attendance}. Қонақтың аты: ${name}. Қонақтар саны: ${count}.`;
-    const whatsapp = `https://wa.me/77753434681?text=${encodeURIComponent(message)}`;
+    const whatsapp = `https://wa.me/77073068387?text=${encodeURIComponent(message)}`;
     window.open(whatsapp, '_blank', 'noopener,noreferrer');
   });
 })();
